@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import 'package:eyes_school/core/theme/app_colors.dart';
+import 'package:eyes_school/core/theme/app_text_styles.dart';
 
 /// Standard "secondary screen" shell: a dark gradient bar with a back
 /// button + title, off-white scrollable body below. Used by every screen
@@ -15,6 +15,7 @@ class SimpleHeaderScaffold extends StatelessWidget {
     this.actions,
     this.showBack = true,
     this.floatingActionButton,
+    this.onBack,
   });
 
   final String title;
@@ -22,6 +23,7 @@ class SimpleHeaderScaffold extends StatelessWidget {
   final List<Widget>? actions;
   final bool showBack;
   final Widget? floatingActionButton;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +46,19 @@ class SimpleHeaderScaffold extends StatelessWidget {
               children: [
                 if (showBack)
                   IconButton(
+                    tooltip: 'Volver',
                     icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                    onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+                    onPressed: () {
+                      if (onBack != null) {
+                        onBack!();
+                      } else if (Navigator.of(context).canPop()) {
+                        Navigator.of(context).pop();
+                      } else if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go('/admin');
+                      }
+                    },
                   ),
                 Expanded(child: Text(title, style: AppTextStyles.h2.copyWith(color: Colors.white))),
                 ...?actions,

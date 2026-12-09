@@ -14,7 +14,7 @@
 |---|---|
 | Frontend | Next.js (App Router, Turbopack) desplegado en Vercel. **Todo el consumo de API ocurre server-side** (Server Components + Server Actions): el navegador nunca llama directo a la API. |
 | Sesión web | Tokens en **cookies httpOnly** manejadas por el servidor de Next. |
-| API | FastAPI. Base: `https://apieyeschool-b7fudxavddh9hhah.canadacentral-01.azurewebsites.net` · Prefijo: `/api/v1` · Docs vivas: `/docs` · Contrato: `/openapi.json` |
+| API | FastAPI. Base: `https://apieyesschool2-h0f9hdd2d5faemgm.brazilsouth-01.azurewebsites.net` · Prefijo: `/api/v1` · Docs vivas: `/docs` · Contrato: `/openapi.json` |
 | Auth API | `HTTPBearer` (JWT). `access_token` + `refresh_token`. |
 | Endpoints | **104 operaciones** en 17 módulos (tags). |
 | Schemas | 62 modelos. |
@@ -643,7 +643,7 @@ Cada feature: `data → domain ← application ← presentation`. La capa `prese
 
 ```dart
 BaseOptions(
-  baseUrl: 'https://apieyeschool-b7fudxavddh9hhah.canadacentral-01.azurewebsites.net/api/v1',
+  baseUrl: 'https://apieyesschool2-h0f9hdd2d5faemgm.brazilsouth-01.azurewebsites.net/api/v1',
   connectTimeout: Duration(seconds: 15),
   receiveTimeout: Duration(seconds: 30),
 )
