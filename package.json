@@ -1,0 +1,11 @@
+{
+  "name": "eyes-school-app-movil-tools",
+  "private": true,
+  "description": "Herramientas Node de las pruebas de análisis estático de la app (PR-03). La app se compila con Flutter, no con npm.",
+  "scripts": {
+    "jscpd": "jscpd lib --min-lines 5 --min-tokens 50 --reporters json,console --output planeacion/test/Resultados/evidencias/PR-03/app/E1_jscpd"
+  },
+  "devDependencies": {
+    "jscpd": "4.3.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Herramientas de análisis estático de las pruebas (PR-03, planeacion/test/CodigoEstatico).
+# Instalar con: pip install -r requirements.txt
+lizard==1.25.0   # A4: complejidad ciclomática por función (soporta Dart)
+pygount==3.2.0   # A6: líneas de código sin comentarios ni blancos
